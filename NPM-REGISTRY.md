@@ -1,16 +1,16 @@
 # Private npm packages
 
-Use the Gitadel repository URL as the registry boundary. For Kinetic on vd,
-put this in the consuming and publishing projects' `.npmrc`:
+Use the Gitadel repository URL as the registry boundary. For a repository
+named `acme/tools`, put this in the consuming and publishing projects' `.npmrc`:
 
 ```ini
-@kinetic:registry=http://vd.netbird.cloud:3030/npm/twofold/kinetic/
-//vd.netbird.cloud:3030/npm/twofold/kinetic/:_authToken=${GITADEL_NPM_TOKEN}
+@acme:registry=https://git.example.com/npm/acme/tools/
+//git.example.com/npm/acme/tools/:_authToken=${GITADEL_NPM_TOKEN}
 ```
 
-Use this HTTP endpoint over the existing private mesh. For an instance
-configured with TLS, use its configured HTTPS origin. Unrelated scopes and
-unscoped packages use the project's existing registry configuration.
+Use your instance's configured origin, including its scheme and port. Use
+HTTPS or a private network you trust. Unrelated scopes and unscoped packages
+use the project's existing registry configuration.
 
 Create a Gitadel personal token with `npm_read` for installations. For
 publishing, use a separate token with `npm_publish` and `npm_read`, since
@@ -29,7 +29,7 @@ const response = await fetch('/api/v1/me/tokens', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
-    name: 'Kinetic npm installer',
+    name: 'Acme npm installer',
     scopes: ['npm_read'],
     expires_in_days: 30,
   }),
@@ -47,9 +47,9 @@ Keep the variable reference in `.npmrc` and keep the actual token out of
 
 ```sh
 npm publish --access restricted
-bun add --exact @kinetic/cli@1.2.3
+bun add --exact @acme/cli@1.2.3
 bun install --frozen-lockfile
-bun run kinetic --version
+bun run acme-cli --version
 ```
 
 The MVP supports scoped packages, canonical semantic versions, and the
