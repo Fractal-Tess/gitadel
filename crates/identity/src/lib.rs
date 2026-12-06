@@ -91,6 +91,8 @@ pub const SCOPE_WRITE: i32 = 1 << 1;
 pub const SCOPE_SSH_KEYS: i32 = 1 << 2;
 /// OAuth repository read access; personal API tokens use general read access.
 pub const SCOPE_REPOSITORY_READ: i32 = 1 << 3;
+pub const SCOPE_NPM_READ: i32 = 1 << 4;
+pub const SCOPE_NPM_PUBLISH: i32 = 1 << 5;
 
 const PASSWORD_WORK_CONCURRENCY: usize = 4;
 static PASSWORD_WORK: LazyLock<Semaphore> =

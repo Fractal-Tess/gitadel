@@ -4,6 +4,11 @@ All notable changes to Gitadel are recorded here. This project follows [Semantic
 
 ## [Unreleased]
 
+### Added
+
+- Publish and install private, repository-scoped npm packages with npm and Bun.
+  See [NPM-REGISTRY.md](NPM-REGISTRY.md) for registry setup and token scopes.
+
 ### Changed
 
 - Generate the REST contract from registered Axum handlers and concrete Rust

@@ -1,6 +1,7 @@
 //! Container image catalog, manifests, tags, uploads and payload layout.
 
 pub mod catalog;
+pub mod npm;
 mod registry;
 pub use registry::{storage, store, usage, valid_image_path_components};
 

@@ -1,6 +1,7 @@
 mod auth;
 mod error;
 mod http;
+pub(crate) mod npm;
 pub(crate) use gitadel_registry::{storage, store};
 
 #[cfg(test)]

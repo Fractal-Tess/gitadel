@@ -366,6 +366,7 @@ pub fn http_router(
         )
         .merge(identity::oauth_router().with_state(identity_state.clone()))
         .nest("/api/v1", api_router)
+        .merge(crate::registry::npm::router(repository_state.clone()))
         .merge(actions_state.artifact_router())
         .nest("/api/actions", actions_state.protocol_router())
         .merge(repository::git_http_router().with_state(git_http_state))

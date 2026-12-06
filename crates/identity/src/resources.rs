@@ -670,6 +670,8 @@ pub fn parse_scopes(requested: &[String]) -> Result<i32, IdentityError> {
             "read" => SCOPE_READ,
             "write" => SCOPE_WRITE,
             "ssh_keys" => SCOPE_SSH_KEYS,
+            "npm_read" => crate::SCOPE_NPM_READ,
+            "npm_publish" => crate::SCOPE_NPM_PUBLISH,
             _ => {
                 return Err(IdentityError::bad_request(format!(
                     "Unknown token scope: {scope}."
@@ -690,6 +692,12 @@ pub fn scope_names(scopes: i32) -> Vec<&'static str> {
     }
     if scopes & SCOPE_SSH_KEYS != 0 {
         names.push("ssh_keys");
+    }
+    if scopes & crate::SCOPE_NPM_READ != 0 {
+        names.push("npm_read");
+    }
+    if scopes & crate::SCOPE_NPM_PUBLISH != 0 {
+        names.push("npm_publish");
     }
     names
 }
