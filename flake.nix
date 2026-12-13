@@ -54,7 +54,7 @@
           commonRustAttrs = {
             inherit version;
             cargoLock.lockFile = ./Cargo.lock;
-            cargoLock.outputHashes."sley-0.10.0" = "sha256-ZSETbJhpqXVb+tlmySXAKPDcXo8suxMVhjsyNha2dJc=";
+            cargoLock.outputHashes."sley-0.10.0" = "sha256-/qJs8oKQjiNF+SDw+9c65iqaZ4WUdejy8YYevetTze0=";
             cargoLock.outputHashes."aws-creds-0.39.1" = "sha256-5camJxcM0dabqc5mWvikvGwOCFPbJr4FLhP3oIkSIUU=";
             cargoLock.outputHashes."rust-s3-0.37.2" = "sha256-5camJxcM0dabqc5mWvikvGwOCFPbJr4FLhP3oIkSIUU=";
             cargoLock.outputHashes."tokei-14.0.0" = "sha256-Ub4fEXLsGAKTm5jN2qHYqYBC1mrFZbADC35CpjVVcGQ=";
